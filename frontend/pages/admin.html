@@ -1,60 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel - Users API</title>
-    <link rel="stylesheet" href="../styles/main.css">
+    <title>Panel de Admin - Gestión de Usuarios</title>
+    <link rel="stylesheet" href="/styles/main.css">
+    <script type="module" src="/scripts/main.js"></script>
 </head>
-
 <body>
+    <header>
+        <h1>Gestión de Usuarios</h1>
+        <nav>
+            <ul>
+                <li id="home-nav"><a href="/index.html">Inicio</a></li>
+                <li id="signin-nav"><a href="/pages/signin.html">Iniciar Sesión</a></li>
+                <li id="signup-nav"><a href="/pages/signup.html">Registrarse</a></li>
+                <li id="admin-nav" style="display: none;"><a href="/pages/admin.html">Panel de Admin</a></li>
+                <li id="logout-nav" style="display: none;"><button id="logout-btn">Cerrar Sesión</button></li>
+            </ul>
+        </nav>
+    </header>
     <div class="container">
-        <h1>Admin Panel</h1>
-        <button id="logout-btn">Logout</button>
+        <h1>Panel de Administración</h1>
 
-        <h2>Users</h2>
+        <h2>Usuarios</h2>
         <table id="users-table">
             <thead>
                 <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Age</th>
-                    <th>Role</th>
-                    <th>Status</th>
-                    <th>Actions</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Edad</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
                 </tr>
             </thead>
             <tbody id="users-tbody">
             </tbody>
         </table>
 
-        <h2>Create User</h2>
+        <h2 style="margin-top: 40px;">Crear Usuario</h2>
         <form id="create-user-form">
             <div class="form-group">
-                <label for="name">Name</label>
+                <label for="name">Nombre</label>
                 <input type="text" id="name" name="name" required>
             </div>
             <div class="form-group">
-                <label for="email">Email</label>
+                <label for="email">Correo Electrónico</label>
                 <input type="email" id="email" name="email" required>
             </div>
             <div class="form-group">
-                <label for="age">Age</label>
+                <label for="age">Edad</label>
                 <input type="number" id="age" name="age" min="0" required>
             </div>
             <div class="form-group">
-                <label for="role">Role</label>
+                <label for="role">Rol</label>
                 <select id="role" name="role">
-                    <option value="user">User</option>
+                    <option value="user">Usuario</option>
                     <option value="admin">Admin</option>
                     <option value="super">Super</option>
                 </select>
             </div>
-            <button type="submit" class="btn btn-primary">Create User</button>
+            <button type="submit" class="btn btn-primary">Crear Usuario</button>
         </form>
     </div>
-    <script type="module" src="../scripts/admin.js"></script>
+    <script type="module" src="/scripts/admin.js"></script>
 </body>
-
 </html>

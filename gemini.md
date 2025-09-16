@@ -85,6 +85,7 @@ Bienvenido, artesano. Adoptamos un enfoque iterativo. Cada clase es un paso ató
 ### Clase 3.2: Formularios de Autenticación
 - **Objetivo:** Construir las páginas de registro e inicio de sesión.
 - **Acción:** Crear `pages/signup.html` y `pages/signin.html` con formularios semánticos y accesibles.
+  - **Nota:** Al enlazar archivos CSS y JS, es una buena práctica usar rutas absolutas desde la raíz (ej. `/styles/main.css`) en lugar de relativas (ej. `../styles/main.css`) para asegurar que los recursos se encuentren correctamente sin importar la anidación de las páginas.
 - **✅ Tarea Git:** `git commit -m "feat(frontend): build authentication forms pages"`
 
 ---
@@ -123,6 +124,14 @@ Bienvenido, artesano. Adoptamos un enfoque iterativo. Cada clase es un paso ató
 - **Objetivo:** Hacer que el formulario de login funcione y gestionar la sesión.
 - **Acción:** Añadir la lógica de `login` a `auth.js`. Al recibir el JWT, guardarlo en `localStorage` y redirigir al usuario a una futura página de perfil.
 - **✅ Tarea Git:** `git commit -m "feat(frontend): implement client-side login logic and session management"`
+
+### Clase 5.3: UI Dinámica y Seguridad en Frontend
+- **Objetivo:** Refinar la interfaz para que reaccione al estado de autenticación del usuario y proteger las vistas del cliente.
+- **Acciones:**
+    1.  Crear una función auxiliar para decodificar el JWT en el frontend y leer el rol del usuario.
+    2.  Implementar un script global que se ejecute en todas las páginas para gestionar la visibilidad de los elementos de navegación (Login, Logout, Admin) basándose en la existencia y el contenido del token.
+    3.  Añadir una guarda de ruta en el script de la página de administración (`admin.js`) para restringir el acceso solo a roles autorizados y mostrar un mensaje de "Acceso Denegado" si no se cumplen los permisos.
+- **✅ Tarea Git:** `git commit -m "feat(frontend): implement dynamic UI and client-side route protection"`
 
 ---
 

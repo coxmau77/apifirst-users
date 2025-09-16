@@ -33,8 +33,26 @@ components:
           type: string
         createdAt:
           type: string
-
-components:
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    LoginCredentials:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 6
+    Error:
+      type: object
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
   securitySchemes:
     bearerAuth:
       type: http
@@ -55,7 +73,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/User'
+                  $ref: "#/components/schemas/User"
         401:
           description: Unauthorized
         403:
@@ -153,23 +171,3 @@ paths:
           description: Forbidden
         404:
           description: User not found
-          format: date-time
-        updatedAt:
-          type: string
-          format: date-time
-    LoginCredentials:
-      type: object
-      properties:
-        email:
-          type: string
-          format: email
-        password:
-          type: string
-          minLength: 6
-    Error:
-      type: object
-      properties:
-        code:
-          type: integer
-        message:
-          type: string

@@ -6,12 +6,9 @@ const signup = async (formData) => {
       method: "POST",
       body: JSON.stringify(formData),
     });
-    // Show success message
-    alert("User created successfully");
-    // Redirect to signin
+    alert("Usuario creado con éxito");
     window.location.href = "signin.html";
   } catch (error) {
-    // Show error message
     alert("Error: " + error.message);
   }
 };
@@ -22,14 +19,10 @@ const login = async (formData) => {
       method: "POST",
       body: JSON.stringify(formData),
     });
-    // Store token
     localStorage.setItem("token", data.token);
-    // Show success message
-    alert("Login successful");
-    // Redirect to profile or dashboard (for now, back to signin or a new page)
-    window.location.href = "profile.html"; // Assuming we'll create this later
+    alert("Inicio de sesión exitoso");
+    window.location.href = "/index.html";
   } catch (error) {
-    // Show error message
     alert("Error: " + error.message);
   }
 };
@@ -56,3 +49,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+/**
+ * Decodes a JWT token to extract its payload.
+ * Handles URL-safe base64 encoding.
+ * @param {string} token The JWT token.
+ * @returns {object|null} The decoded payload object, or null if decoding fails.
+ */
+function decodeToken(token) {
+  try {
+    const payloadBase64Url = token.split('.')[1];
+    const payloadBase64 = payloadBase64Url.replace(/-/g, '+').replace(/_/g, '/');
+    const jsonPayload = decodeURIComponent(atob(payloadBase64).split('').map(function(c) {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
+
+    return JSON.parse(jsonPayload);
+  } catch (e) {
+    console.error('Failed to decode token:', e);
+    return null;
+  }
+}
+
+export { decodeToken };

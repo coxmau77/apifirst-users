@@ -4,12 +4,16 @@ import mongoSanitize from "express-mongo-sanitize";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
 import path from "path";
+import { fileURLToPath } from "url";
 import OpenApiValidator from "express-openapi-validator";
 import authRoutes from "./src/routes/auth.routes.js";
 import usersRoutes from "./src/routes/users.routes.js";
 import adminRoutes from "./src/routes/admin.routes.js";
 
 dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 
@@ -20,17 +24,15 @@ app.use(mongoSanitize());
 // Body parsing
 app.use(express.json());
 
+// Servir archivos estáticos del frontend
+app.use(express.static(path.join(__dirname, "..", "frontend")));
+
 // OpenAPI validation
 app.use(
   OpenApiValidator.middleware({
-    apiSpec: path.join(process.cwd(), "../openapi.yaml"),
+    apiSpec: path.join(__dirname, "..", "openapi.yaml"),
   })
 );
-
-// Basic route
-app.get("/", (req, res) => {
-  res.json({ message: "Users API is running" });
-});
 
 // Auth routes
 app.use("/auth", authRoutes);
@@ -56,6 +58,6 @@ const PORT = process.env.PORT || 3000;
 
 connectDB().then(() => {
   app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+    console.log(`Server running on port ${PORT}: http://localhost:${PORT}`);
   });
 });
