@@ -49,6 +49,6 @@ userSchema.set("toJSON", {
   virtuals: true,
 });
 
-const User = mongoose.model("User", userSchema, "UsuariosApiFirst");
+const User = mongoose.model("User", userSchema);
 
 export default User;

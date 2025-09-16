@@ -108,7 +108,7 @@ paths:
           description: Unauthorized
         403:
           description: Forbidden
-  /users/{id}:
+  /api/users/{id}:
     put:
       summary: Update user
       security:

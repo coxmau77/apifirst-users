@@ -69,7 +69,7 @@ Bienvenido, artesano. Adoptamos un enfoque iterativo. Cada clase es un paso ató
 ### Clase 2.4: Modelo User
 - **Objetivo:** Implementar el esquema de usuario en el código.
 - **Acción:** Crear `src/models/user.model.js` con el esquema de Mongoose, incluyendo `timestamps: true`.
-  - **Nota:** Para un control explícito sobre el nombre de la colección, este se puede pasar como tercer argumento al definir el modelo (ej. `mongoose.model('User', userSchema, 'UsuariosApp')`).
+  - **Nota:** Mongoose nombra la colección automáticamente usando el plural del nombre del modelo (ej. el modelo 'User' usará la colección 'users'). Esta es la convención estándar y recomendada.
 - **✅ Tarea Git:** `git commit -m "feat(backend): implement user model"`
 
 ---
@@ -108,6 +108,7 @@ Bienvenido, artesano. Adoptamos un enfoque iterativo. Cada clase es un paso ató
 ### Clase 4.3: Rutas y Validación de API
 - **Objetivo:** Exponer los controladores a través de rutas y validarlas contra el contrato.
 - **Acción:** Instalar `express-openapi-validator`. Crear `src/routes/auth.routes.js`. Configurar el middleware de validación en `server.js`.
+  - **Nota de Arquitectura:** Es una buena práctica agrupar todas las rutas de la API bajo un prefijo común (ej. `/api`). Esto evita colisiones con las rutas del frontend (archivos estáticos) y organiza mejor la aplicación.
 - **✅ Tarea Git:** `git commit -m "feat(backend): add auth routes and openapi validation"`
 
 ---
@@ -195,4 +196,5 @@ Bienvenido, artesano. Adoptamos un enfoque iterativo. Cada clase es un paso ató
 ### Clase 8.2: Documentación Final
 - **Objetivo:** Crear una documentación completa y útil.
 - **Acción:** Crear un `README.md` detallado en la raíz del proyecto con la descripción, arquitectura, y guías de instalación, ejecución y despliegue.
+- **✅ Tarea Git:** `git commit -m "docs: create final project readme"`cripción, arquitectura, y guías de instalación, ejecución y despliegue.
 - **✅ Tarea Git:** `git commit -m "docs: create final project readme"`

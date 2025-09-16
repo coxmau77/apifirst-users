@@ -35,13 +35,13 @@ app.use(
 );
 
 // Auth routes
-app.use("/auth", authRoutes);
+app.use("/api/auth", authRoutes);
 
 // Users routes
-app.use("/users", usersRoutes);
+app.use("/api/users", usersRoutes);
 
 // Admin routes
-app.use("/admin", adminRoutes);
+app.use("/api/admin", adminRoutes);
 
 // Connect to MongoDB
 const connectDB = async () => {

@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:3000";
+const API_BASE = "http://localhost:3000/api";
 
 const apiCall = async (endpoint, options = {}) => {
   const response = await fetch(`${API_BASE}${endpoint}`, {
