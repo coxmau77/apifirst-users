@@ -3,6 +3,9 @@ import helmet from "helmet";
 import mongoSanitize from "express-mongo-sanitize";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
+import path from "path";
+import OpenApiValidator from "express-openapi-validator";
+import authRoutes from "./src/routes/auth.routes.js";
 
 dotenv.config();
 
@@ -15,10 +18,20 @@ app.use(mongoSanitize());
 // Body parsing
 app.use(express.json());
 
+// OpenAPI validation
+app.use(
+  OpenApiValidator.middleware({
+    apiSpec: path.join(process.cwd(), "../openapi.yaml"),
+  })
+);
+
 // Basic route
 app.get("/", (req, res) => {
   res.json({ message: "Users API is running" });
 });
+
+// Auth routes
+app.use("/auth", authRoutes);
 
 // Connect to MongoDB
 const connectDB = async () => {
