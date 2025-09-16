@@ -69,6 +69,7 @@ Bienvenido, artesano. Adoptamos un enfoque iterativo. Cada clase es un paso ató
 ### Clase 2.4: Modelo User
 - **Objetivo:** Implementar el esquema de usuario en el código.
 - **Acción:** Crear `src/models/user.model.js` con el esquema de Mongoose, incluyendo `timestamps: true`.
+  - **Nota:** Para un control explícito sobre el nombre de la colección, este se puede pasar como tercer argumento al definir el modelo (ej. `mongoose.model('User', userSchema, 'UsuariosApp')`).
 - **✅ Tarea Git:** `git commit -m "feat(backend): implement user model"`
 
 ---
