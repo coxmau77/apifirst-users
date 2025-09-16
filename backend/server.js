@@ -7,6 +7,7 @@ import path from "path";
 import OpenApiValidator from "express-openapi-validator";
 import authRoutes from "./src/routes/auth.routes.js";
 import usersRoutes from "./src/routes/users.routes.js";
+import adminRoutes from "./src/routes/admin.routes.js";
 
 dotenv.config();
 
@@ -36,6 +37,9 @@ app.use("/auth", authRoutes);
 
 // Users routes
 app.use("/users", usersRoutes);
+
+// Admin routes
+app.use("/admin", adminRoutes);
 
 // Connect to MongoDB
 const connectDB = async () => {
