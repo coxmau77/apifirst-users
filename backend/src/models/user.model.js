@@ -14,10 +14,9 @@ const userSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
     },
-    age: {
-      type: Number,
+    birthDate: {
+      type: Date,
       required: true,
-      min: 0,
     },
     role: {
       type: String,
@@ -38,6 +37,21 @@ const userSchema = new mongoose.Schema(
     timestamps: true,
   }
 );
+
+// Virtual for age calculation
+userSchema.virtual('age').get(function () {
+  if (!this.birthDate) {
+    return undefined;
+  }
+  const today = new Date();
+  const birthDate = new Date(this.birthDate);
+  let age = today.getFullYear() - birthDate.getFullYear();
+  const m = today.getMonth() - birthDate.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+  }
+  return age;
+});
 
 // Virtual for id
 userSchema.virtual("id").get(function () {

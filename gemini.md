@@ -182,6 +182,14 @@ Bienvenido, artesano. Adoptamos un enfoque iterativo. Cada clase es un paso ató
 - **Acción:** Implementar la lógica (frontend y backend) para añadir y ver notas internas. Asegurarse de que el botón de eliminar solo sea visible y funcional para el rol `super`.
 - **✅ Tarea Git:** `git commit -m "feat: implement internal notes and super admin features"`
 
+### Clase 7.5: Refactorización de Edad a Fecha de Nacimiento
+- **Objetivo:** Mejorar la robustez del modelo de datos del usuario, reemplazando un campo volátil (`age`) por uno persistente (`birthDate`).
+- **Acciones:**
+    1.  **Backend:** Modificar el `user.model.js` para almacenar `birthDate` (Fecha) y exponer `age` (Edad) como un campo virtual calculado.
+    2.  **API:** Actualizar `openapi.yaml` para que las peticiones de creación/actualización de usuario requieran `birthDate`.
+    3.  **Frontend:** Reemplazar los campos de entrada de edad por selectores de fecha en los formularios de `signup.html` y `admin.html`.
+- **✅ Tarea Git:** `git commit -m "refactor(user): replace age with birthDate and virtual age"`
+
 ---
 
 ## Módulo 8: Pulido Final y Despliegue (60 min)

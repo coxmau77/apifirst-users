@@ -22,7 +22,11 @@ components:
           format: email
         age:
           type: integer
-          minimum: 0
+          description: Calculated age of the user
+        birthDate:
+          type: string
+          format: date
+          description: The user's date of birth
         role:
           type: string
           enum: [user, admin, super]
@@ -94,8 +98,10 @@ paths:
                 email:
                   type: string
                   format: email
-                age:
-                  type: integer
+                birthDate:
+                  type: string
+                  format: date
+                  example: '1990-12-31'
                 role:
                   type: string
                   enum: [user, admin, super]
@@ -131,8 +137,10 @@ paths:
                 email:
                   type: string
                   format: email
-                age:
-                  type: integer
+                birthDate:
+                  type: string
+                  format: date
+                  example: '1990-12-31'
                 role:
                   type: string
                   enum: [user, admin, super]
